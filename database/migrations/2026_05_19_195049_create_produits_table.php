@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('produits', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table->foreignId('id_categorie')->constrained('categories')->onDelete('cascade');
+            $table->string('nom');
+            $table->string('code')->unique();
+            $table->text('description');
+            $table->integer('stock_min')->default(0);
+            $table->integer('stock_max')->default(0);
+             $table->timestamp('date_creation')->nullable();
+            $table->string('image')->nullable();
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('produits');
+    }
+};
