@@ -279,80 +279,36 @@
           <span>Dashboard</span>
         </a>
       </li><!-- End Dashboard Nav -->
-        @if(Auth::user()->isManager())
+        @if(Auth::user()?->isManager())
+       
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
           <i class="bi bi-menu-button-wide"></i><span>Catégories</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
-            <a href="components-alerts.html">
-              <i class="bi bi-circle"></i><span>Alerts</span>
+            <a href="{{ route('categories.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des catégories</span>
             </a>
           </li>
           <li>
-            <a href="components-accordion.html">
-              <i class="bi bi-circle"></i><span>Accordion</span>
+            <a href="{{ route('categories.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter catégorie</span>
             </a>
           </li>
           <li>
-            <a href="components-badges.html">
-              <i class="bi bi-circle"></i><span>Badges</span>
+            <a href="{{ route('categories.edit', 1) }}">
+              <i class="bi bi-circle"></i><span>Modifier catégorie</span>
             </a>
           </li>
           <li>
-            <a href="components-breadcrumbs.html">
-              <i class="bi bi-circle"></i><span>Breadcrumbs</span>
+            <a href="{{ route('categories.destroy', 1) }}">
+              <i class="bi bi-circle"></i><span>Supprimer catégorie</span>
             </a>
           </li>
           <li>
-            <a href="components-buttons.html">
-              <i class="bi bi-circle"></i><span>Buttons</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-cards.html">
-              <i class="bi bi-circle"></i><span>Cards</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-carousel.html">
-              <i class="bi bi-circle"></i><span>Carousel</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-list-group.html">
-              <i class="bi bi-circle"></i><span>List group</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-modal.html">
-              <i class="bi bi-circle"></i><span>Modal</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-tabs.html">
-              <i class="bi bi-circle"></i><span>Tabs</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-pagination.html">
-              <i class="bi bi-circle"></i><span>Pagination</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-progress.html">
-              <i class="bi bi-circle"></i><span>Progress</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-spinners.html">
-              <i class="bi bi-circle"></i><span>Spinners</span>
-            </a>
-          </li>
-          <li>
-            <a href="components-tooltips.html">
-              <i class="bi bi-circle"></i><span>Tooltips</span>
+            <a href="{{ route('categories.show', 1) }}">
+              <i class="bi bi-circle"></i><span>Afficher catégorie</span>
             </a>
           </li>
         </ul>
@@ -364,25 +320,33 @@
         </a>
         <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
-            <a href="forms-elements.html">
-              <i class="bi bi-circle"></i><span>Form Elements</span>
+            <a href="{{ route('produits.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des produits</span>
             </a>
           </li>
           <li>
-            <a href="forms-layouts.html">
-              <i class="bi bi-circle"></i><span>Form Layouts</span>
+            <a href="{{ route('produits.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter produit</span>
             </a>
           </li>
           <li>
-            <a href="forms-editors.html">
-              <i class="bi bi-circle"></i><span>Form Editors</span>
+            <a href="{{ route('produits.edit', 1) }}">
+              <i class="bi bi-circle"></i><span>Modifier produit</span>
             </a>
           </li>
           <li>
-            <a href="forms-validation.html">
-              <i class="bi bi-circle"></i><span>Form Validation</span>
+            <a href="{{ route('produits.destroy', 1) }}">
+              <i class="bi bi-circle"></i><span>Supprimer produit</span>
             </a>
           </li>
+
+          <li>
+            <a href="{{ route('produits.alertes') }}">
+                <i class="bi bi-circle"></i>
+                <span>Alertes stock faible</span>
+            </a>
+        </li>
+
         </ul>
       </li><!-- End Forms Nav -->
 
@@ -392,14 +356,14 @@
         </a>
         <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
-            <a href="tables-general.html">
-              <i class="bi bi-circle"></i><span>General Tables</span>
+            <a href="{{ route('achats.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des achats</span>
             </a>
           </li>
 
           <li>
-            <a href="tables-data.html">
-              <i class="bi bi-circle"></i><span>Data Tables</span>
+            <a href="{{ route('achats.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter achat</span>
             </a>
           </li>
         </ul>
@@ -407,62 +371,131 @@
 
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
-          <i class="bi bi-bar-chart"></i><span>Vents</span><i class="bi bi-chevron-down ms-auto"></i>
+          <i class="bi bi-bar-chart"></i><span>Vent</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
-            <a href="charts-chartjs.html">
-              <i class="bi bi-circle"></i><span>Chart.js</span>
+            <a href="{{ route('ventes.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des ventes</span>
             </a>
           </li>
           <li>
-            <a href="charts-apexcharts.html">
-              <i class="bi bi-circle"></i><span>ApexCharts</span>
+            <a href="{{ route('ventes.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter vente</span>
             </a>
           </li>
           <li>
-            <a href="charts-echarts.html">
-              <i class="bi bi-circle"></i><span>ECharts</span>
+            <a href="{{ route('ventes.create') }}">
+              <i class="bi bi-circle"></i><span>Détail d'une vente</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('ventes.create') }}">
+              <i class="bi bi-circle"></i><span>Annuler / Rembourser</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('ventes.create') }}">
+              <i class="bi bi-circle"></i><span>Impression facture</span>
+            </a>
+          </li>
+
         </ul>
       </li><!-- End Charts Nav -->
 
       <li class="nav-item">
-        <a class="nav-link collapsed" data-bs-target="#icons-nav" data-bs-toggle="collapse" href="#">
+        <a class="nav-link collapsed" data-bs-target="#fournisseurs-nav" data-bs-toggle="collapse" href="#">
           <i class="bi bi-gem"></i><span>Fournisseurs</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
-        <ul id="icons-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <ul id="fournisseurs-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
             
-            <a href="icons-bootstrap.html">
-              <i class="bi bi-circle"></i><span>Bootstrap Icons</span>
+            <a href="{{ route('fournisseurs.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des fournisseurs</span>
             </a>
           </li>
           <li>
-            <a href="icons-remix.html">
-              <i class="bi bi-circle"></i><span>Remix Icons</span>
+            <a href="{{ route('fournisseurs.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter fournisseur</span>
             </a>
           </li>
           <li>
-            <a href="icons-boxicons.html">
-              <i class="bi bi-circle"></i><span>Boxicons</span>
+            <a href="{{ route('fournisseurs.edit', 1) }}">
+              <i class="bi bi-circle"></i><span>Modifier fournisseur</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('fournisseurs.destroy', 1) }}">
+              <i class="bi bi-circle"></i><span>Supprimer fournisseur</span>
+            </a>
+          </li>
+          
         </ul>
       </li><!-- End Icons Nav -->
 
-      <li class="nav-heading">Pages</li>
-        @endif
-      
       <li class="nav-item">
-        <a class="nav-link collapsed" href="users-profile.html">
-          <i class="bi bi-person"></i>
-          <span>Rapport</span>
+        <a class="nav-link collapsed" data-bs-target="#clients-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-people"></i><span>Clients</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
-      </li><!-- End Profile Page Nav -->
+        <ul id="clients-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{ route('clients.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des clients</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('clients.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter client</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('clients.create') }}">
+              <i class="bi bi-circle"></i><span>Modifier client</span>
+            </a>
+          </li>
+          
+        </ul>
+      </li><!-- End Clients Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#rapport-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-file-earmark-text"></i><span>Rapport</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="rapport-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            
+            <a href="{{ route('rapports.achats') }}">
+              <i class="bi bi-circle"></i><span>Rapport des achats</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('rapports.ventes') }}">
+              <i class="bi bi-circle"></i><span>Rapport des ventes</span>
+            </a>
+          </li>
          
-       @if(Auth::user()->isAdmin())
+          <li>
+            <a href="{{ route('rapports.stocks') }}">
+              <i class="bi bi-circle"></i><span>Rapport des stocks</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('rapports.top-produits') }}">
+              <i class="bi bi-circle"></i><span>Rapport des produits top vente</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('rapports.benefices') }}">
+              <i class="bi bi-circle"></i><span>Rapport bénéfice/marge</span>
+            </a>
+          </li>
+        </ul>
+      </li><!-- End Rapport Nav -->
+      @endif       
+      
+
+       @if(Auth::user()?->isAdmin())
+       @endif
       <li class="nav-item">
         <a class="nav-link collapsed" href="pages-faq.html">
           <i class="bi bi-question-circle"></i>
@@ -471,12 +504,30 @@
       </li><!-- End F.A.Q Page Nav -->
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="pages-contact.html">
-          <i class="bi bi-envelope"></i>
-          <span>Utilisateur</span>
+        <a class="nav-link collapsed" data-bs-target="#userss-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-gem"></i><span>Users</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
-      </li><!-- End Contact Page Nav -->
-
+        <ul id="userss-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            
+            <a href="{{ route('users.index') }}">
+              <i class="bi bi-circle"></i><span>Liste des utilisateurs</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('users.create') }}">
+              <i class="bi bi-circle"></i><span>Ajouter utilisateur</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('users.edit', 1) }}">
+              <i class="bi bi-circle"></i><span>Modifier utilisateur</span>
+            </a>
+          </li>
+          
+        </ul>
+          
+       
       <li class="nav-item">
         <a class="nav-link collapsed" href="pages-register.html">
           <i class="bi bi-card-list"></i>
@@ -504,7 +555,7 @@
           <span>Sauvegarde</span>
         </a>
       </li><!-- End Blank Page Nav -->
-        @endif
+       
       <li class="nav-item">
         <a class="nav-link collapsed" href="pages-blank.html">
           <i class="bi bi-file-earmark"></i>
@@ -517,10 +568,18 @@
 
   </aside><!-- End Sidebar-->
 
+  </aside><!-- End Sidebar-->
+
+<!-- Contenu principal -->
+@yield('content')
+
+<!-- ======= Footer ======= -->
+<footer id="footer" class="footer">
+
   <!-- ======= Footer ======= -->
   <footer id="footer" class="footer">
     <div class="copyright">
-      &copy; Copyright <strong><span>NiceAdmin</span></strong>. All Rights Reserved
+      &copy; Copyright <strong><span>Gpharma</span></strong>. All Rights Reserved
     </div>
     
   </footer><!-- End Footer -->

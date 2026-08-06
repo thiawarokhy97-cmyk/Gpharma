@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('nom');
-            $table->string('statut')->unique();
             $table->text('description')->nullable();
             $table->string('image')->nullable();
-             $table->timestamp('date_creation')->nullable();
+           
+             
             
         
         });
@@ -30,5 +30,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('categories');
+        
     }
 };
+
+           
+             
+            
+   

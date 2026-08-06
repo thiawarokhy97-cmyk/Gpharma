@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('quantite');
             $table->integer('prix_vente');
             $table->timestamp('date_vente')->nullable();
+            $table->string('statut')->nullable();
         });
     }
 

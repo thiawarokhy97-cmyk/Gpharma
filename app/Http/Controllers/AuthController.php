@@ -27,7 +27,7 @@ class AuthController extends Controller
             'password.required'=>'Le mot de passe est obligatoire.',
             'password.min'=>'Le mot de passe doit comporter au moins 6 caractères.',
         ]);
-        // 2 Recupererles indentifiants
+        // 2 Recuperer les indentifiants
         $scredentials = $request->only('email','password');
         $remember = $request->boolean('remember');
 

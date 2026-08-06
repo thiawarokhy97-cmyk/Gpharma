@@ -4,19 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+
 class Categorie extends Model
 {
     protected $fillable = [
-        'nom',
-        'slug',
+        'nom',  
         'description',
-        'parent_id',
         'image',
+        
     ];
 
     public function produits()
     {
-        return $this->hasMany(Produit::class, 'cat_id');
+        return $this->hasMany(Produit::class, 'categorie_id');
     }
     
 }

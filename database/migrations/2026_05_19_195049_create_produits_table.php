@@ -14,14 +14,15 @@ return new class extends Migration
         Schema::create('produits', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreignId('id_categorie')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('categorie_id')->constrained('categories')->onDelete('cascade');
             $table->string('nom');
-            $table->string('code')->unique();
-            $table->text('description');
-            $table->integer('stock_min')->default(0);
-            $table->integer('stock_max')->default(0);
-             $table->timestamp('date_creation')->nullable();
+            $table->decimal('prix_achat', 10, 2)->unique();
+            $table->decimal('prix_vente', 10, 2)->nullable();
+            $table->integer('stock')->default(0);
+            $table->integer('stock_minimum')->default(0);
+             $table->timestamp('date_expiration')->nullable();
             $table->string('image')->nullable();
+           
 
         });
     }

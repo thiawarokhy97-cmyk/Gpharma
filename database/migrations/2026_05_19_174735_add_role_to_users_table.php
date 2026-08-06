@@ -15,6 +15,7 @@ return new class extends Migration
            $table->enum('role',['admin','manager','user'])
            ->default('user')
            ->after('email');
+          
         });
     }
 

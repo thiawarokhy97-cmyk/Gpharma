@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('id_fournisseur')->constrained('fournisseurs')->onDelete('cascade');
             $table->foreignId('id_produit')->constrained('produits')->onDelete('cascade');
             $table->integer('quantite');
-            $table->integer('prix_unitaire');
+            $table->decimal('prix_unitaire', 10, 2)->default(0);
             $table->timestamp('date_achat')->nullable();
             $table->string('statut')->nullable();
         });
